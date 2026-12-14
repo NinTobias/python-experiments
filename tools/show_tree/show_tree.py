@@ -7,6 +7,7 @@
     showtree -I "*.png" -I notes     also hide these names (wildcards work)
     showtree -a               do not hide __pycache__, .git, .venv, ...
     showtree --ascii          plain |-- \\-- lines for old Windows consoles
+    showtree --help           all options with examples  (showtree /? works too)
 
 Without installing, run it as:  python show_tree.py [options]
 """
@@ -20,6 +21,18 @@ from collections.abc import Iterator
 from pathlib import Path
 
 DEFAULT_IGNORE = {"__pycache__", ".git", ".venv", "venv", "node_modules", ".DS_Store"}
+
+EXAMPLES = """examples:
+  showtree                    the current folder
+  showtree C:\\some\\folder     another folder
+  showtree -L 2               only two levels deep
+  showtree -d                 folders only
+  showtree -I "*.png" -I docs hide matching names (repeatable)
+  showtree -a                 also show __pycache__, .git, .venv, ...
+  showtree --ascii            plain |-- lines for old consoles
+
+help:  showtree --help   or   showtree /?
+"""
 
 UNICODE_GLYPHS = ("├─ ", "└─ ", "│  ", "   ")  # branch, last branch, pipe, blank
 ASCII_GLYPHS = ("|-- ", "\\-- ", "|   ", "    ")
@@ -81,7 +94,10 @@ def walk(
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        prog="showtree", description="Print a folder as a tree."
+        prog="showtree",
+        description="Print a folder as a tree.",
+        epilog=EXAMPLES,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "path", nargs="?", default=".", help="folder to show (default: current folder)"
@@ -107,6 +123,9 @@ def main(argv=None) -> int:
         help="do not hide __pycache__, .git, .venv, node_modules, ...",
     )
     parser.add_argument("--ascii", action="store_true", help="use plain ASCII lines")
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if "/?" in argv or "-?" in argv:  # Windows-style help
+        argv = ["--help"]
     args = parser.parse_args(argv)
 
     root = Path(args.path)
