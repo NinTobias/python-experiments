@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Video frames and media (not mine to publish)
+frames/
+bad_apple_frames/
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.wav
+
+# manim render output
+media/
+
+# Secrets and local settings
+.env
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+tree.txt
