@@ -25,3 +25,6 @@ media/
 .DS_Store
 Thumbs.db
 tree.txt
+*.egg-info/
+build/
+dist/

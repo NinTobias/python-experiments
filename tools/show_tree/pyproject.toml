@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "showtree"
+version = "0.1.0"
+description = "Print a folder as a tree"
+requires-python = ">=3.9"
+
+[project.scripts]
+showtree = "show_tree:main"
+
+[tool.setuptools]
+py-modules = ["show_tree"]
