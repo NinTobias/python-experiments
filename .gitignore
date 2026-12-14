@@ -16,15 +16,23 @@ bad_apple_frames/
 # manim render output
 media/
 
+# precomputed snooker layouts
+snooker_d/best_layout.npy
+snooker_d/layout.npy
+snooker_d/layouts/auto_*.npy
+
 # Secrets and local settings
 .env
+
+# show_tree build stuff
+tree.txt
+*.egg-info/
+build/
+dist/
+
 
 # Editor / OS clutter
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-tree.txt
-*.egg-info/
-build/
-dist/

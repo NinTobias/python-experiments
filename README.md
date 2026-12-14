@@ -13,6 +13,7 @@ still mentions German card names (Skat).
 | `data_structures/` | doubly linked list, binary tree traversals, a train as a linked stack, weighted graph (Odysseus' journey) |
 | `graphics/` | polygon spirals (see `polygon_spiral_example.png`), Lissajous-style curves with turtle, images and video frames as ASCII art |
 | `manim/` | a vertical (9:16) animation about a date that is a Pythagorean triple (video text in German) |
+| `snooker_d/` | covering the D with ball shadows: viewer and CMA-ES optimizer |
 
 ## Running
 
