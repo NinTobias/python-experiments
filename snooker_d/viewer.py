@@ -17,7 +17,6 @@ Controls
     3                       load the optimizer's best_layout.npy
     4                       load the best bundled layout for this ball count (layouts/)
 """
-
 from __future__ import annotations
 
 import argparse
@@ -70,12 +69,7 @@ COVERAGE_BANDS = [
 FRAME_INTERVAL = 1 / 60  # redraw at most ~60 times per second while panning
 
 AX_LEFT, AX_BOTTOM, AX_WIDTH, AX_HEIGHT = 0.25, 0.10, 0.72, 0.82
-PANEL_RECT = (
-    0.02,
-    0.50,
-    0.20,
-    0.40,
-)  # stats panel: left, bottom, width, height (figure fractions)
+PANEL_RECT = (0.02, 0.50, 0.20, 0.40)  # stats panel: left, bottom, width, height (figure fractions)
 
 # Layout inside the stats panel (panel coordinates 0..1), top to bottom
 TITLE_Y, RULE_Y, BODY_TOP = 0.96, 0.86, 0.80
@@ -106,22 +100,10 @@ class DraggableCircle:
 
     def __init__(self, ax, x, y, label, color):
         self.label = label
-        self.shadow = Circle(
-            (x, y),
-            SHADOW_SCALE * BALL_RADIUS,
-            facecolor="grey",
-            edgecolor="none",
-            alpha=0.4,
-            zorder=3,
-        )
-        self.circle = Circle(
-            (x, y),
-            BALL_RADIUS,
-            facecolor=color,
-            edgecolor="black",
-            linewidth=2,
-            zorder=4,
-        )
+        self.shadow = Circle((x, y), SHADOW_SCALE * BALL_RADIUS,
+                             facecolor="grey", edgecolor="none", alpha=0.4, zorder=3)
+        self.circle = Circle((x, y), BALL_RADIUS,
+                             facecolor=color, edgecolor="black", linewidth=2, zorder=4)
         ax.add_patch(self.shadow)
         ax.add_patch(self.circle)
         self.press = None  # (centre x, centre y, mouse x, mouse y) while dragging
@@ -206,14 +188,10 @@ class Viewer:
 
         # on the figure rather than on ax, so panning does not redraw it
         self.hint_text = self.fig.text(
-            AX_LEFT + AX_WIDTH / 2,
-            AX_BOTTOM + AX_HEIGHT + 0.02,
+            AX_LEFT + AX_WIDTH / 2, AX_BOTTOM + AX_HEIGHT + 0.02,
             "Drag balls | scroll to zoom | drag empty space to pan "
             "| 1 save | 2 load | 3 optimizer result | 4 best bundled",
-            color="#bbbbbb",
-            fontsize=HINT_SIZE,
-            family="monospace",
-            ha="center",
+            color="#bbbbbb", fontsize=HINT_SIZE, family="monospace", ha="center",
         )
 
         sx, sy = SEMICIRCLE.exterior.xy
@@ -223,9 +201,7 @@ class Viewer:
         self.circles = []
         for i in range(self.n_balls):
             x, y = random_point_in_d(self.rng)
-            self.circles.append(
-                DraggableCircle(self.ax, x, y, f"C{i + 1}", ball_color(i))
-            )
+            self.circles.append(DraggableCircle(self.ax, x, y, f"C{i + 1}", ball_color(i)))
 
     def _build_panel(self) -> None:
         self.stats_ax = stats_ax = self.fig.add_axes(list(PANEL_RECT))
@@ -237,67 +213,24 @@ class Viewer:
         for spine in stats_ax.spines.values():
             spine.set_color(PANEL_BORDER)
 
-        self.stats_title = stats_ax.text(
-            0.05,
-            TITLE_Y,
-            f"Coverage ({self.n_balls} balls)",
-            color="white",
-            fontsize=TITLE_SIZE,
-            family="monospace",
-            va="top",
-        )
+        self.stats_title = stats_ax.text(0.05, TITLE_Y, f"Coverage ({self.n_balls} balls)", color="white",
+                                         fontsize=TITLE_SIZE, family="monospace", va="top")
         stats_ax.plot([0.05, 0.95], [RULE_Y, RULE_Y], color="white", linewidth=2)
-        self.stats_text = stats_ax.text(
-            0.05,
-            BODY_TOP,
-            "",
-            color="white",
-            fontsize=BODY_SIZE,
-            va="top",
-            family="monospace",
-        )
+        self.stats_text = stats_ax.text(0.05, BODY_TOP, "", color="white", fontsize=BODY_SIZE,
+                                        va="top", family="monospace")
 
-        stats_ax.add_patch(
-            Rectangle(
-                (BAR_X, BAR_Y),
-                BAR_W,
-                BAR_H,
-                transform=stats_ax.transAxes,
-                facecolor="#444444",
-                edgecolor="white",
-                linewidth=1,
-            )
-        )
-        self.progress_fill = Rectangle(
-            (BAR_X, BAR_Y),
-            0.0,
-            BAR_H,
-            transform=stats_ax.transAxes,
-            facecolor="#2ecc71",
-            edgecolor="none",
-        )
+        stats_ax.add_patch(Rectangle((BAR_X, BAR_Y), BAR_W, BAR_H, transform=stats_ax.transAxes,
+                                     facecolor="#444444", edgecolor="white", linewidth=1))
+        self.progress_fill = Rectangle((BAR_X, BAR_Y), 0.0, BAR_H, transform=stats_ax.transAxes,
+                                       facecolor="#2ecc71", edgecolor="none")
         stats_ax.add_patch(self.progress_fill)
-        self.progress_label = stats_ax.text(
-            BAR_X + BAR_W / 2,
-            BAR_Y + BAR_H / 2,
-            "",
-            color="white",
-            fontsize=LABEL_SIZE,
-            family="monospace",
-            ha="center",
-            va="center",
-            weight="bold",
-        )
+        self.progress_label = stats_ax.text(BAR_X + BAR_W / 2, BAR_Y + BAR_H / 2, "", color="white",
+                                            fontsize=LABEL_SIZE, family="monospace", ha="center",
+                                            va="center", weight="bold")
 
         self.selected_text = self.ax.text(
-            0.98,
-            0.98,
-            "",
-            transform=self.ax.transAxes,
-            ha="right",
-            va="top",
-            fontsize=14,
-            color="white",
+            0.98, 0.98, "", transform=self.ax.transAxes, ha="right", va="top",
+            fontsize=14, color="white",
             bbox=dict(facecolor=PANEL_BG, alpha=0.95, edgecolor=PANEL_BORDER, pad=8),
         )
 
@@ -318,12 +251,8 @@ class Viewer:
         return covered, SEMICIRCLE_AREA - covered, 100 * covered / SEMICIRCLE_AREA
 
     def update_info(self) -> None:
-        small_covered, small_missing, _ = self._coverage(
-            [ball_polygon(*c.center) for c in self.circles]
-        )
-        shadow_covered, shadow_missing, shadow_pct = self._coverage(
-            [shadow_polygon(*c.center) for c in self.circles]
-        )
+        small_covered, small_missing, _ = self._coverage([ball_polygon(*c.center) for c in self.circles])
+        shadow_covered, shadow_missing, shadow_pct = self._coverage([shadow_polygon(*c.center) for c in self.circles])
 
         self.progress_fill.set_width(0.90 * shadow_pct / 100)
         self.progress_fill.set_facecolor(coverage_color(shadow_pct))
@@ -358,40 +287,18 @@ class Viewer:
                 size = min(size, box_h / (lines * LINE_HEIGHT))
             return max(size, 3.0)
 
-        self.stats_title.set_fontsize(
-            fit(
-                TITLE_SIZE,
-                len(self.stats_title.get_text()),
-                0.90 * panel_w,
-                1,
-                (TITLE_Y - RULE_Y) * panel_h,
-            )
-        )
+        self.stats_title.set_fontsize(fit(TITLE_SIZE, len(self.stats_title.get_text()), 0.90 * panel_w,
+                                          1, (TITLE_Y - RULE_Y) * panel_h))
         body = self.stats_text.get_text() or "x"
         body_lines = body.split("\n")
-        self.stats_text.set_fontsize(
-            fit(
-                BODY_SIZE,
-                max(map(len, body_lines)),
-                0.90 * panel_w,
-                len(body_lines),
-                (BODY_TOP - BAR_Y - BAR_H - 0.04) * panel_h,
-            )
-        )
-        self.progress_label.set_fontsize(
-            fit(
-                LABEL_SIZE, 15, 0.88 * BAR_W * panel_w * 0.92, 1, 0.85 * BAR_H * panel_h
-            )
-        )
+        self.stats_text.set_fontsize(fit(BODY_SIZE, max(map(len, body_lines)), 0.90 * panel_w,
+                                         len(body_lines), (BODY_TOP - BAR_Y - BAR_H - 0.04) * panel_h))
+        self.progress_label.set_fontsize(fit(LABEL_SIZE, 15, 0.88 * BAR_W * panel_w * 0.92,
+                                             1, 0.85 * BAR_H * panel_h))
         # the hint is centred on the plot, not on the window, so only the nearer edge counts
         x_centre = self.hint_text.get_position()[0]
-        self.hint_text.set_fontsize(
-            fit(
-                HINT_SIZE,
-                len(self.hint_text.get_text()),
-                0.96 * 2 * min(x_centre, 1 - x_centre) * width_pt,
-            )
-        )
+        self.hint_text.set_fontsize(fit(HINT_SIZE, len(self.hint_text.get_text()),
+                                        0.96 * 2 * min(x_centre, 1 - x_centre) * width_pt))
 
     # ---- layouts -------------------------------------------------------------
 
@@ -468,13 +375,7 @@ class Viewer:
         hits = [c for c in self.circles if c.contains(event)]
         if hits:
             # of overlapping balls, the one drawn on top wins
-            circle = max(
-                hits,
-                key=lambda c: (
-                    c.circle.get_zorder(),
-                    list(self.ax.patches).index(c.circle),
-                ),
-            )
+            circle = max(hits, key=lambda c: (c.circle.get_zorder(), list(self.ax.patches).index(c.circle)))
             self.select_circle(circle)
             self.dragging = circle
             circle.press = (*circle.center, event.xdata, event.ydata)
@@ -493,10 +394,7 @@ class Viewer:
 
         if self.dragging is not None:
             x0, y0, x_press, y_press = self.dragging.press
-            self.dragging.center = (
-                x0 + event.xdata - x_press,
-                y0 + event.ydata - y_press,
-            )
+            self.dragging.center = (x0 + event.xdata - x_press, y0 + event.ydata - y_press)
             self.update_info()
             self._blit_circle(self.dragging)
 
@@ -515,9 +413,7 @@ class Viewer:
         self.dragging = None
         self.panning = False
         if was_panning:
-            self._redraw_pan_view(
-                force=True
-            )  # the last throttled frame may have been skipped
+            self._redraw_pan_view(force=True)  # the last throttled frame may have been skipped
         else:
             self.fig.canvas.draw_idle()  # blitting never touches the stats panel's final state
 
@@ -529,12 +425,8 @@ class Viewer:
         new_width, new_height = (xlim[1] - xlim[0]) * zoom, (ylim[1] - ylim[0]) * zoom
         relx = (xlim[1] - event.xdata) / (xlim[1] - xlim[0])
         rely = (ylim[1] - event.ydata) / (ylim[1] - ylim[0])
-        self.ax.set_xlim(
-            event.xdata - new_width * (1 - relx), event.xdata + new_width * relx
-        )
-        self.ax.set_ylim(
-            event.ydata - new_height * (1 - rely), event.ydata + new_height * rely
-        )
+        self.ax.set_xlim(event.xdata - new_width * (1 - relx), event.xdata + new_width * relx)
+        self.ax.set_ylim(event.ydata - new_height * (1 - rely), event.ydata + new_height * rely)
         self.fig.canvas.draw_idle()
 
     def on_resize(self, event) -> None:
@@ -559,16 +451,10 @@ class Viewer:
 
 
 def main(argv=None) -> None:
-    parser = argparse.ArgumentParser(
-        description="Interactive snooker-D coverage viewer."
-    )
+    parser = argparse.ArgumentParser(description="Interactive snooker-D coverage viewer.")
     parser.add_argument("layout", nargs="?", help="layout (.npy) to start from")
-    parser.add_argument(
-        "--balls",
-        type=int,
-        default=DEFAULT_BALLS,
-        help=f"number of balls when no layout is given (default {DEFAULT_BALLS})",
-    )
+    parser.add_argument("--balls", type=int, default=DEFAULT_BALLS,
+                        help=f"number of balls when no layout is given (default {DEFAULT_BALLS})")
     args = parser.parse_args(argv)
 
     layout = None

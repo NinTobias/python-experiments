@@ -34,7 +34,7 @@ pip install -r requirements.txt
 python viewer.py                          # 21 random balls
 python viewer.py layouts/table_22_balls_99.9980.npy
 python optimize.py --seconds 300          # 21 balls inside the D, random start
-python optimize.py --region table --balls 22 --start layouts/d_22_balls_99.9665.npy
+python optimize.py --region table --balls 22 --start layouts/d_22_balls_99.9874.npy
 python geometry.py "layouts/*.npy"        # check layouts: coverage, overlaps, balls outside the D
 ```
 
@@ -50,13 +50,17 @@ also prefers one connected hole over many tiny ones (`--no-fragmentation` turns 
 
 | Layout | Balls | Placement | Shadow coverage of the D | Uncovered |
 |---|---|---|---|---|
-| `d_22_balls_99.9665.npy` | 22 | inside the D | 99.9665 % | 45 mm² in 24 pieces |
-| `table_22_balls_99.9980.npy` | 22 | anywhere on the table | 99.9980 % | 2.7 mm² in 35 pieces |
+| `d_21_balls_99.6696.npy` | 21 | inside the D | 99.6696 % | 443 mm² in 31 pieces |
+| `d_22_balls_99.9874.npy` | 22 | inside the D | 99.9874 % | 17 mm² in 28 pieces |
 | `table_21_balls_99.7232.npy` | 21 | anywhere on the table | 99.7232 % | 371 mm² in 34 pieces |
+| `table_22_balls_99.9980.npy` | 22 | anywhere on the table | 99.9980 % | 2.7 mm² in 35 pieces |
 
-No layout with full coverage has been found yet. The two `table_` layouts come from
-runs of only a few minutes, so they are neither converged nor proven optimal. A found
-layout with 100 % would prove it is possible, but not finding one proves nothing.
+The `d_` layouts are the best results of the original search with all balls inside the D.
+Letting the balls leave the D improves both counts. Starting the table search from either
+`d_` layout ends at the same `table_` layout (checked to within 0.001 mm; mirror images count as the same),
+so these look like stable optima. That is not a proof that nothing better exists, and
+no layout with full coverage has been found yet. A found layout with 100 % would prove
+it is possible, but not finding one proves nothing.
 
 ## Some theory
 
