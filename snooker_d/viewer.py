@@ -25,17 +25,12 @@ import time
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, Rectangle
-from matplotlib.ticker import AutoLocator, AutoMinorLocator
-from shapely.ops import unary_union
-
 from geometry import (
     BALL_RADIUS,
     DEFAULT_BALLS,
     HERE,
     SEMICIRCLE,
     SEMICIRCLE_AREA,
-    SEMICIRCLE_RADIUS,
     SHADOW_SCALE,
     ball_polygon,
     curated_layouts,
@@ -44,6 +39,9 @@ from geometry import (
     save_layout,
     shadow_polygon,
 )
+from matplotlib.patches import Circle, Rectangle
+from matplotlib.ticker import AutoLocator, AutoMinorLocator
+from shapely.ops import unary_union
 
 SCRATCH_LAYOUT = os.path.join(HERE, "layout.npy")
 OPTIMIZER_LAYOUT = os.path.join(HERE, "best_layout.npy")
@@ -231,7 +229,7 @@ class Viewer:
         self.selected_text = self.ax.text(
             0.98, 0.98, "", transform=self.ax.transAxes, ha="right", va="top",
             fontsize=14, color="white",
-            bbox=dict(facecolor=PANEL_BG, alpha=0.95, edgecolor=PANEL_BORDER, pad=8),
+            bbox={"facecolor": PANEL_BG, "alpha": 0.95, "edgecolor": PANEL_BORDER, "pad": 8},
         )
 
     def _connect_events(self) -> None:
@@ -408,7 +406,7 @@ class Viewer:
             self.ax.set_ylim(ylim0[0] - dy, ylim0[1] - dy)
             self._redraw_pan_view()
 
-    def on_release(self, event) -> None:
+    def on_release(self) -> None:
         was_panning = self.panning
         self.dragging = None
         self.panning = False
@@ -429,7 +427,7 @@ class Viewer:
         self.ax.set_ylim(event.ydata - new_height * (1 - rely), event.ydata + new_height * rely)
         self.fig.canvas.draw_idle()
 
-    def on_resize(self, event) -> None:
+    def on_resize(self) -> None:
         self._background = None  # a cached bitmap of the old size would be wrong
         self.fit_fonts()
         self.fig.canvas.draw_idle()
