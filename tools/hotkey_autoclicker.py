@@ -10,7 +10,7 @@ import time
 from pynput.keyboard import KeyCode, Listener
 from pynput.mouse import Button, Controller
 
-CLICKS_PER_SECOND = 60
+CLICKS_PER_SECOND = 30
 BUTTON = Button.left
 START_STOP_KEY = KeyCode(char="+")
 EXIT_KEY = KeyCode(char="-")
